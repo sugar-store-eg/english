@@ -107,6 +107,8 @@ h2.section{font-size:16px; margin:6px 4px 10px; color:var(--muted); font-weight:
 .rule{background:var(--teal-soft); border:1px solid #c9e6e0; border-radius:16px; padding:14px}
 .rule b{display:block; margin-bottom:6px; color:var(--teal-dark)}
 .rule p{margin:0; font-size:15.5px}
+.rule .ex{display:block; direction:ltr; unicode-bidi:isolate; text-align:right; padding:2px 0}
+.rule .ex.ar{direction:rtl}
 .quiz{margin-top:6px}
 .q{font-size:18px; font-weight:700; margin:0 0 12px}
 .opt{
@@ -416,6 +418,13 @@ function toast(msg){
 var app=document.getElementById("app"), bar=document.getElementById("topbar");
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 
+function ruleHtml(body){
+  return String(body).split("<br>").map(function(seg){
+    var cls=/[A-Za-z]/.test(seg)?"ex":"ex ar";
+    return '<span class="'+cls+'">'+seg+"</span>";
+  }).join("");
+}
+
 function renderHome(){
   bar.innerHTML='<div class="brand">إنجليزي <span>الشغل</span></div>';
   var known=Object.keys(S.known).length, done=Object.keys(S.done).length;
@@ -475,7 +484,7 @@ function renderLesson(id){
         '<button class="btn ghost" data-act="speak" data-text="'+esc(L.sentence.en)+'">🔊 اسمع الأصلي</button></div>'+
         '<p class="note">سجّل، اسمع نفسك، وبعدين اسمع الأصلي وقارن. كرّر الجملة ٣ مرات على الأقل.</p></div>';
 
-  html+='<div class="card"><h3>قاعدة الدرس</h3><div class="rule"><b>'+esc(L.rule.title)+'</b><p>'+L.rule.body+'</p></div></div>';
+  html+='<div class="card"><h3>قاعدة الدرس</h3><div class="rule"><b>'+esc(L.rule.title)+'</b><p>'+ruleHtml(L.rule.body)+'</p></div></div>';
 
   html+='<div class="card"><h3>تمرين الدرس</h3><div class="progressline"><i id="qbar"></i></div><div id="quizbox"></div></div>';
   html+='<div id="donebox"></div>';
